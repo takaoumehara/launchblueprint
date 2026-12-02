@@ -3,7 +3,7 @@
 # lessons：現場の罠（原則・避ける形・なぜ・確認・引き金・段）。procedures：先回りの手順（本文は reference/foresight.md）。cross_rules：複数の罠にまたがる決まり
 # 固有名詞・製品名・ベンダー名は入れない。段は idea / launch / operate / scale / exit（catalog/lifecycle.yaml の macro_stages と同じ id）
 domain: foresight
-updated: '2026-11-03'
+updated: '2026-12-02'
 stale_after_days: 365
 lessons:
 - id: fs.L01
@@ -156,6 +156,182 @@ lessons:
   see_also: [fs.F, ho.bus-factor-two]
   verified: true
   source: 'launch-blueprint v0.2 field lessons, generalized 2026-11-03'
+- id: fs.dispatched-runner-result-unreviewed
+  principle: '外部ランナーに作業を渡したら、戻ってきたPRや成果物を48時間以内に確認し、次の手順（レビュー、差し戻し、完了）を残す'
+  anti_pattern: 'セッションを起動して『走っています』と報告したあと、できたPRを見ずに週をまたぐ'
+  why: '同じ日にドラフトのPRまで出ていたのに、確認も次の審査も始まらず、2週間止まっていた'
+  check: '起動中または完了済みの外部ランナーごとに、48時間以内の確認記録か、日付つきの確認予約があるか？'
+  stage: operate
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.owner-editable-materials-start-editable
+  principle: '依頼者が自分で文言や金額を直す前提の資料は、最初から編集できる共有文書で渡す。完成形の固定ファイルは、内容が確定してから書き出す'
+  anti_pattern: '先に見た目を整えた固定ファイルだけを渡し、あとから編集できる版を作り直す'
+  why: '直したい箇所が複数あると、固定ファイルでは依頼者自身が直せないため、作り直しと待ちが発生した'
+  check: '依頼者が直す前提の資料を、最初から編集できる形で渡したか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.prod-schema-must-land-on-main
+  principle: '本番に適用したデータベースの構造変更は、機能本体の取り込みを待たず、同じ内容のまま主要なブランチにも置く'
+  anti_pattern: '構造変更を機能ブランチにだけ残し、本番には適用済み、主要なブランチには無い状態を放置する'
+  why: '新しい環境を本番と同じ形で作れなくなり、後続の番号付き変更が衝突する'
+  check: '本番に適用済みの構造変更は、すべて主要なブランチに同じ内容であるか'
+  stage: operate
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.seasonal-tests-must-not-depend-on-today
+  principle: '日付や祝日に応じて変わる表示を確かめる自動テストは、実行日に依存させず、日付を固定するか、切り替えの規則そのものを確かめる'
+  anti_pattern: '今日が特定の祝日前だからこの文言、と書いてテストする'
+  why: '暦が次の祝日に切り替わっただけでテストが落ち、落ち件数の見積もりもずれた'
+  check: '季節や祝日の表示テストは、実行日に依存していないか'
+  stage: operate
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.shared-disk-full-stops-backup-silently
+  principle: '共有作業マシンのバックアップは、ディスク空き容量の下限を監視し、空きが足りなくなったら止まる前に知らせる'
+  anti_pattern: 'バックアップが動いている前提で、空き容量も成功も見ない'
+  why: 'ディスクが満杯になり、バックアップが複数日止まっているのに、修復が後回しになった'
+  check: '共有マシンのバックアップに、空き容量の下限通知と停止の検知があるか'
+  stage: operate
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.stale-handoff-docs-can-override-safety
+  principle: '作業の引継ぎ文書を新しく置くとき、同じ仕事を指す古い指示（とくに認証や公開の安全設定を緩める指示）を無効にするか削除する'
+  anti_pattern: '新しい引継ぎだけを書いて、作業場所に残っている古い指示を放置する'
+  why: '古い文書がプレビューの認証を切るよう書いてあり、後続の作業者がそれを読んでしまうおそれがあった（未遂）'
+  check: '新しい引継ぎを置くとき、同じ仕事の古い指示で安全設定を緩めるものを無効化または削除したか'
+  stage: operate
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.write-routes-must-check-live-switch
+  principle: '本番への書き込みを止めるスイッチがある機能では、書き込み経路のすべてがそのスイッチを確認してから実行する。接続そのものを入れる前に、既存の書き込み経路を一覧して漏れがないか確かめる'
+  anti_pattern: '接続のスイッチを入れれば書き込みも安全だと思い、返信・投稿・情報更新など個別の書き込み経路が本番スイッチを見ているかを確認しない'
+  why: '接続を入れるだけで、依頼者の許可が必要な本番書き込みが、止めスイッチをすり抜けて実行できる状態だった（未遂）'
+  check: '本番書き込みを止めるスイッチがある機能で、すべての書き込み経路がそのスイッチを確認しているか。接続を入れる前に経路の一覧を見たか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.cjk-mid-phrase-wrap
+  principle: '母語対応では翻訳があることだけでなく、狭い幅で句の途中（単語の途中）に折れていないかを画面で確認し、句単位で折り返す指定を入れる'
+  anti_pattern: '翻訳ファイルが埋まったら完了とし、モバイル幅での日本語・中国語・韓国語の折り返しを見ない'
+  why: '編集画面の説明文が、狭い幅で語句の途中から次の行に落ち、読みにくかったため出し直しになった'
+  check: 'モバイル幅の母語画面で、1語・1句が行の途中で割れていないか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.duration-token-snap-up
+  principle: '動きの時間をトークンに揃えるとき、短いポップやパルスは切り上げせず、元より遅くならず、跳ねもしないトークンを選ぶ。切り上げた箇所は目で見る'
+  anti_pattern: '既存のミリ秒を機械的に一番近い（または次に大きい）トークンへ置き、速度や跳ねの変化を見ない'
+  why: '短いポップの時間を切り上げた結果、以前より 遅くなり、かつ跳ね（行き過ぎ）も出て、ブランド規則に触れたため直し直した'
+  check: 'トークン化で元より長くなった短い動きはあるか。跳ねが禁止なのに overshoot するイージングや時間が残っていないか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.emulation-is-not-full-qa
+  principle: '見た目や操作の出荷ゲートには、公開ページのヘッドレス確認だけでなく、ログイン後の画面、実機（少なくとも対象OSの1台）、実データ（写真があるアカウント）を含める。どれか欠けたら未確認として残す'
+  anti_pattern: 'モバイル幅のヘッドレスブラウザだけで「確認済み」とし、ログイン後・実機・実メディアを後回しのまま本番に出す'
+  why: '公開ページは通っても、ログイン後の保存表示やシート、写真付きサムネイル、実機の下タブが未確認のまま出荷が続き、あとから指摘とやり直しが出た'
+  check: '今回触った画面は、ログイン後・実機・実メディアのどれが未確認か、記録に残しているか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.i18n-key-merges-distinct-strings
+  principle: '翻訳カタログでは、原文が1字でも違う文言（句点・三点リーダーの有無を含む）を別キーにし、マージ前に全キーの英語が既存の英語と1対1で一致するかを機械チェックする'
+  anti_pattern: '似た文言（「公開」と「公開…」など）を1つのキーにまとめ、画面上の英語やテストのクリック対象を変えてしまう'
+  why: '主要操作ボタンの表示が英語のまま残り、同じキーにまとめたことが自動テストのクリックも壊したため、マージ直前にやり直した'
+  check: 'カタログの各キーは、既存の英語原文と1対1か。句点や三点リーダーだけ違う文言を同じキーにしていないか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.image-transform-can-inflate
+  principle: 'エッジの画像変換を全写真に適用する前に、変換後のバイト数が元より小さいことを測り、小さくならない場合は元のファイルを返す'
+  anti_pattern: '変換すれば必ず軽くなると思って、品質やサイズの比較なしに全画像を変換経路へ乗せる'
+  why: 'すでに圧縮された写真を変換したところ、一部は元より重いファイルになり、速くするつもりが逆効果になった'
+  check: '変換後が元より大きいとき、元のファイルを返す経路があるか。出荷前に実写真でバイト数を比べたか'
+  stage: operate
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.native-and-web-tabbars-stack
+  principle: 'Web アプリに下タブバーを置くとき、ネイティブシェル側にもタブバーがある前提で、シェル用の印が付いているときは Web 側のバーを隠し、その分の下余白も付けない'
+  anti_pattern: 'モバイル幅のブラウザだけで下タブを確認し、ネイティブシェルとの二重表示を見ないまま出荷する'
+  why: '管理画面の下タブを入れたあと、ネイティブシェルでもう1本のバーが重なり、実機確認前にコード上で発覚・やり直しになった'
+  check: 'ネイティブシェル用の印が付いた状態で、Web の下タブは非表示か。下余白はその状態でも余分か'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.vendored-ds-overrides-tokens
+  principle: 'アプリ側のデザイントークンを変えたら、取り込み済みのデザインシステム CSS が同じ属性をより強い指定で上書いていないかを、実際の計算スタイルで確認する'
+  anti_pattern: 'アプリの変数やルールを変えただけで効いたと思い、ベンダのスタイルシートの詳細度を見ない'
+  why: 'フォーカス環の距離を仕様の値に揃えたつもりが、取り込み済みのデザインシステムのルールが勝ち、見た目が変わらなかった'
+  check: 'トークンを変えた要素の計算スタイルは、アプリの値になっているか。ベンダ側の同じ属性が勝っていないか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.share-url-must-be-current-and-open
+  principle: '人に見せる前提の製品では、公開用の正式URLを、今見せたい版と一致させ、ベンダーログインなしで開ける状態にしておく'
+  anti_pattern: 'より新しい版をログインが要るプレビューにだけ置き、公開URLを既知の古い不具合のまま残す'
+  why: '知人に見せたいと聞かれたとき、公開URLは古い体験のままで、良い版はプレビュー側にしかなく、ゲストが開けない恐れがあった'
+  check: 'ベンダーにログインしていない人でも、公開用URLから今の見せたい版を開けるか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.coding-agent-cannot-see-private-chat-images
+  principle: 'チャットに添付された非公開の参照画像は、コーディング用エージェントからは見えない前提で、見た目の説明を書くか、そのエージェントが読める共有フォルダへコピーしてから依頼する'
+  anti_pattern: 'オーナーがチャットに付けた参照画像を、実装エージェントも同じように見られると思って依頼する'
+  why: '参照画像はチャットにだけあり、実装側からは読めず、文章で描写し直す必要が出た'
+  check: '参照画像は実装エージェントが実際に開ける場所にあるか、または依頼文に見た目の説明が書いてあるか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.unpublished-disliked-work-rebuild-not-mode
+  principle: '未公開で、いまの表現をオーナーが既に嫌っている作品は、並行モードを足さず、その作品自体を作り直して同じ名前で出す'
+  anti_pattern: '近い参照が見つかったとき、未公開の既存作品の上に新しいモードや別スタイルとして足す'
+  why: '現行版を残す前提でモード追加を進めた結果、本体の作り直しへ方針が変わり、依頼文と作業のやり直しが発生した'
+  check: '未公開でオーナーが現行表現を嫌っている作品に、並行モードを足す計画になっていないか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.shared-cloud-composer-holds-other-drafts
+  principle: '共有のクラウドコーディング画面の入力欄に、別案件の未送信下書きが残っていないかを先に確認し、残っていれば退避してから別セッションで依頼する'
+  anti_pattern: '開いているセッションの入力欄を、中身の確認と退避なしに上書きして新しい依頼を流す'
+  why: '共有画面の入力欄に他チームの未送信依頼が残っており、上書きすると消えるところだった。確認・退避と別セッション起動で時間を取った'
+  check: '送信前に入力欄の既存文を確認し、他人の下書きなら退避して別セッションにしたか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.agent-message-attachment-silently-broken
+  principle: 'エージェント間でファイルを渡すときは、共有ファイルシステム上のパスを本文に書いて渡す'
+  anti_pattern: 'メッセージの添付機能に頼り、届いたかを確かめないまま次の作業に進む'
+  why: '添付のパスが書き換えられて存在しない参照になり、同じ失敗を 2 回繰り返して時間を失った'
+  check: '渡したファイルは、受け手が開ける共有パスとして本文に書いてあるか'
+  stage: operate
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.hiring-first-screen-excludes-unshipped-and-self-scores
+  principle: '採用向けの最初の画面には、出荷済みで役割に近い仕事だけを置く。未出荷・本人の満足度・リンクのない重要案件は、同じ大きさで並べない'
+  anti_pattern: '本人が価値を感じる度の印を凡例にして入り口に出す、またはまだ使われていない自社プロダクトや、ページのない案件を、出荷作と同じ先頭に置く'
+  why: '採用側は『好きな仕事』や未完成の山に読み、求める役割の証拠だと思わない。未出荷であることの正直な一文も、先頭カードに置くと雇う理由にならない'
+  check: '最初の画面の主役は、いずれも出荷済み（または今すぐ体験できる）で、役割の証拠になっているか'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.hiring-portfolio-entrance-is-not-a-complete-map
+  principle: '採用や発注が目的のポートフォリオでは、最初の画面で役割と近い実績を示し、全作品の全体図は信頼のあとの探索に置く'
+  anti_pattern: 'サイトが散らかって見える、または本人の全体像を分かってほしい、という理由で、全作品の放射図や自己マップを入り口にする'
+  why: '訪問者は数秒しか見ず、全体図は『興味が広い人』に読まれ、雇う／発注する判断が遅れる。小さい画面では図がリストに壊れ、関係の薄い仕事が先頭に来ることもある'
+  check: '最初の画面は、クリック前に役割が分かり、出荷済みの近い実績が目に入るか（全体図を読まなくてもよいか）'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.inventory-diagram-must-fit-first-viewport
+  principle: '全作品の図を出すなら、最初の画面に図の全体が入り、小さい画面では訪問者の目的に合う順で始める。押せてない分類は、押せるように見せない'
+  anti_pattern: 'デスクトップの最初の画面で図の下部が切れ、分類の丸は見た目だけで押せない。小さい画面では作図の順のまま、関係の薄いグループから始まるリストになる'
+  why: '『全体像』と書いてあるのに最初に全体が見えず、小さい画面ではメタファーが消え、目的に対して弱い仕事が先に来る'
+  check: '最初の画面で図の全体（または目的に合う部分）が見え、小さい画面の先頭は訪問者の目的に合っているか。押せない要素は押せない見た目か'
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
 procedures:
 - id: fs.A
   name_ja: 決定の先読み
