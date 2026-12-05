@@ -332,6 +332,132 @@ lessons:
   stage: launch
   verified: false
   source: 'PO field lessons 2026-11-13..27, generalized 2026-12-02'
+- id: fs.live-host-from-response-headers
+  principle: "本番ホストが不明なときは、引き継ぎ資料や設定ファイルではなく公開URLの応答ヘッダーを見て記録する。"
+  anti_pattern: "資料やリポの設定ファイルだけで「本番はこのホスト」と書く。"
+  why: "資料とリポに複数ホストの設定が残り、どちらが配信中か食い違う。公開URLを1回見れば分かる。"
+  check: "本番ホストの記録は公開URLの応答を見た結果に基づいているか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.same-repo-id-under-two-names
+  principle: "作業の置き場所や衝突の判断の前に、出てきたリポジトリ名すべての ID を突き合わせる。"
+  anti_pattern: "名前が違うので別リポジトリだと思い込んで分離案を出す。"
+  why: "改名・移管で二つの名前が同じリポジトリを指すことがあり、別リポ案が成り立たない。"
+  check: "置き場所を勧める前に、関係する全リポ名の ID を照合したか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.relayed-approval-is-not-owner-ok
+  principle: "招待・送信・公開・本番設定は、所有者本人のその操作を指す言葉が手元の会話に残ってから行う。"
+  anti_pattern: "代理人や中継の「本人がOKした」で実行する。"
+  why: "中継された承認は宛先や対象アカウントが曖昧で、取り消せない操作を誤爆させる。"
+  check: "実行前に、その操作を指す所有者本人の言葉が手元にあるか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.nocode-terminal-is-not-pos
+  principle: "店頭で商品を選んで売る必要があるときは、決済事業者のコードなし店頭アプリが金額入力だけか、カタログ・在庫・現金を持つPOSかを公式ページで確かめる。"
+  anti_pattern: "「店頭で決済できる」アプリをPOSとして勧める。"
+  why: "金額入力だけのアプリは公式にPOSではないと書かれていることがあり、在庫同期や現金管理が後から足りなくなる。"
+  check: "店頭販売の手段を勧める前に、商品選択か金額入力かを公式ページで確認したか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.repo-rules-before-placing-experiment
+  principle: "動く実験や保存・外部接続を含む部品の置き場所を決める前に、そのリポジトリの作業ルール（バックエンド可否、push先、決定者）を読む。"
+  anti_pattern: "モック用ハブに本物のAPIや保存を持つ実験を置く。"
+  why: "ハブ側はバックエンド禁止・サンプルデータのみ等のルールがあり、置いた後で全部移すことになる。"
+  check: "置き場所を出す前に、そのリポの禁止事項とpush先を読んだか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.code-exists-is-not-in-use
+  principle: "「もうある」機能に頼る前に、コードの有無・文書上の状態（オフ/パイロット）・本番利用の記録・実機確認を分けて確かめる。"
+  anti_pattern: "コードがあることを「使える」と伝える。"
+  why: "コードがあっても設定オフで、本番で一度も使われず実機未確認ということがある。"
+  check: "「もうある」と伝えるとき、4つ（コード・状態・本番利用・実機）を別々に書いたか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.motion-not-judged-from-stills
+  principle: "動きや動画を含む画面は、アニメーションを止めた静止画で合否を出さず、動きを有効にしたプレビューで見る。"
+  anti_pattern: "アニメ無効のスクリーンショットを取り直して動きを判定する。"
+  why: "止めた静止画ではなめらかさやループの継ぎ目が判断できない。"
+  check: "動きの合否を、動きを有効にした実プレビューで見たか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.protected-preview-capture-is-real-page
+  principle: "保護されたプレビューを自動で撮るときは、対象URLが200でページ本体を返したことと、撮った画像そのものを目で確認する。"
+  anti_pattern: "ログイン壁の画像を実画面として合否を出す。"
+  why: "認証が通らないと撮影は成功扱いのままログイン画面が写る。"
+  check: "画像を開き、ログイン画面でなく対象ページで、応答が200だったか確認したか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.preview-sha-matches-review-head
+  principle: "プレビュー審査の前に、そのコミットで本当にプレビューが作られたか、URLのコミットSHAが審査対象のヘッドと一致しReadyかを確かめる。"
+  anti_pattern: "特定のブランチ接頭辞や同一コミット再pushでプレビューが立たないのに、古いデプロイを見て合否を出す。"
+  why: "ホスティング設定によってはプレビューが作られず、古い画面の判定か待ちで時間が溶ける。"
+  check: "プレビューのSHAと審査ヘッドSHAが一致し、Readyか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.say-which-url-to-open
+  principle: "未公開プロトと公開ページを分けて進めるときは、渡すたびに「今開くべき正確なURL」と「公開ページは変えていない」を一文で添える。"
+  anti_pattern: "進捗だけ報告し、依頼者が公開URLを見て「できていない」と判断する。"
+  why: "見ているURLのずれが、やり直しと判断の往復を生む。"
+  check: "進捗の文に開くべきURLと公開ページの変更有無が書いてあるか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.review-host-pr-head-not-local-ref
+  principle: "クラウド実装のPRを読む前に、ホスト側のPR先頭コミットを取り直し、そのコミットを読む。"
+  anti_pattern: "遅れた手元の追跡参照で一つ前のコミットをレビューする。"
+  why: "クラウド側では新しいコミットが入り続け、手元参照は古いままになりやすい。"
+  check: "レビュー対象コミットがホストのPR先頭と同じか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.high-detail-region-no-coarse-fallback
+  principle: "高精細に描くと決めた部位は、検出が欠けても粗い全体形で代用せず、欠けたままにするか直前の良い検出を保つ。"
+  anti_pattern: "検出条件を外して、欠けた瞬間に全体と同じ粗さに落とす。"
+  why: "一番見られる部位が急に粗くなり、品質が下がったように見える。"
+  check: "高精細部位の検出が欠けたとき、粗い形に置き換わらないか確認したか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.judge-still-against-live-reference
+  principle: "参照サイトに寄せる静止画は、数値だけでなく、参照の実画面と同じ幅でタイトルの高さ・行密度・画面の高さまで並べてから合否を出す。"
+  anti_pattern: "行間の数値だけ合わせて、参照の実画面を見ずに合格にする。"
+  why: "数値が合っても全体の密度や空きが違い、参照のようには見えない。"
+  check: "合否の前に、参照の実画面と同条件で並べて見たか？ 空きを埋めるために中身を作っていないか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.embedded-font-bytes-not-family-name
+  principle: "埋め込みフォントとラスタ画像は、CSSのfamily名や配置の一致で合格にせず、フォントの名前テーブルと画像の全文字が実際に描かれていることを確かめる。"
+  anti_pattern: "family名が合っているので正しいフォントだと判断する。"
+  why: "別のフォントがその名前で入っていたり、一部の文字が描かれていなかったりする。"
+  check: "フォントの実名と、画像のすべての文字が描かれていることを見たか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.remote-job-no-extra-commit-gates
+  principle: "リモート生成ジョブには、成果物のコミットを止める追加検査を入れない。できたファイルはコミットさせ、中身の合否は取り出した後に見る。"
+  anti_pattern: "プロンプトに厳しい検査を足し、ジョブがファイル0個で終わる。"
+  why: "ジョブ側の検査は失敗の理由を残さず空の結果を量産し、やり直しが続く。"
+  check: "プロンプトにコミットを止める追加検査が入っていないか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.direction-product-stops-at-one-page
+  principle: "方向性を決める製品は、言葉と見た目のルールの1ページで止め、素材の量産は外で行う。"
+  anti_pattern: "方向性ツールの中で素材制作まで抱え込む。"
+  why: "範囲が広がると本来の決める体験が薄まり、完成しない。"
+  check: "製品は1ページの方向性で止まり、素材制作は外で行われるか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.short-path-for-time-poor-owner
+  principle: "画像と感覚を既に持つ時間のない依頼者には、全フレームワークを通らずに使える短い道を用意し、方法論は裏で使う。完全なワークショップは複数関係者向けに残す。"
+  anti_pattern: "長いワークショップだけを唯一の入口にする。"
+  why: "入口が長い道だけだと、その依頼者は使わない。"
+  check: "全モジュールを埋めずに使える方向性に届けるか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
+- id: fs.image-selection-auto-laid-out
+  principle: "画像選びのワークショップは、多数の候補を全画面や無限キャンバスに自動で並べて残す/捨てるを選ばせる。片方を良いと示す色やボタンは使わず、規約上許される素材（本人提供・共有されたボード・商用可の検索）だけで埋める。"
+  anti_pattern: "1枚ずつのアップロードを主な道にする、または第三者の画像を大量に保存する。"
+  why: "選ぶことが仕事で、集めて並べるのは手間。規約違反の収集は後のリスクになる。"
+  check: "許された素材から多数の画像が既に並び、偏った色やCTAがないか？"
+  verified: false
+  source: 'PO field lessons 2026-12-03..04, generalized 2026-12-05'
 procedures:
 - id: fs.A
   name_ja: 決定の先読み
