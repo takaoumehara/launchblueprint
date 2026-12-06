@@ -556,3 +556,19 @@ cross_rules:
   see_also: [fs.L06, fs.L11, fs.B]
   verified: true
   source: 'launch-blueprint v0.2 field lessons, generalized 2026-11-03'
+- id: fs.benchmark-category-leaders-first
+  principle: "機能や画面を作る前に、同じ分野で成功している製品を3〜5個調べ、同じ仕事の流れ・例外・空/エラー状態・速さ・自動化を機能ごとの比較表にし、それを最低ラインにする。"
+  anti_pattern: "比較せずにゼロから設計して、利用者が普段使う一番良いアプリより劣るものを出す。"
+  why: "利用者はどの画面も、同じ仕事で使っている一番良いアプリと比べて判断するため。"
+  check: "この機能に分野トップ製品の比較表があり、設計が全行でそれと同等以上か？（はい／いいえ）"
+  stage: build
+  verified: false
+  source: 'PO field lessons 2026-12-06, generalized 2026-12-06'
+- id: fs.seed-with-close-first-customer
+  principle: "複数顧客・ホワイトラベル製品は、身近な信頼できる実ユーザー1人に実際の商売で先に使ってもらい、その人の顧客や同業者が見る画面（確認・チェックイン・終了後ページ）に控えめな紹介導線を置く。セルフ登録（名前・ロゴ・ドメイン）はその1人が2回続けて手助けなしで回せてから開く。"
+  anti_pattern: "実運用なしでいきなりセルフ登録を公開し、冷たい集客に頼る。"
+  why: "毎日連絡できる実ユーザーが運用の穴を一番早く見つけ、その口コミは既に信頼している同業者を連れてくるので、冷たい集客よりずっと安い。"
+  check: "身近な実顧客1人が全フローを手助けなしで2回以上回し、その画面から登録までの紹介導線を計測しているか？（はい／いいえ）"
+  stage: launch
+  verified: false
+  source: 'PO field lessons 2026-12-06, generalized 2026-12-06'
