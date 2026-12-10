@@ -1,0 +1,255 @@
+# Blueprint Tech Catalog — voice_agents
+# 提供：CREATIVITY IS EVERYWHERE, LLC ／ 価格は確認日時点。verified:false は使う前に要確認
+# リアルタイム音声エージェント（電話・Web）。各エントリの limits に 電話/SIP・日本語・ツール呼び出し・遅延・分単価 を書く
+domain: voice_agents
+updated: '2026-12-10'
+stale_after_days: 90
+freshness: freshness.yaml（フィールド別TTL。stale_after_days は料金の既定値）
+entries:
+- id: va.elevenlabs-agents
+  name: ElevenLabs Agents（旧 Conversational AI）
+  what: 音声の表現力に強い、ホスト型のリアルタイム音声エージェント基盤。ダッシュボード・API・SDK で作る
+  best_for: 声の自然さ・感情表現を重視する対談・受付。電話（Twilio / SIP トランク）と Web の両方
+  avoid_when: 顔のあるアバターが要る時。LLM を自由に差し替えたいが料金を1本にまとめたい時（LLM は別料金）
+  pricing_bands:
+    free: Free：通話 15 分込み、同時 4 通話
+    usd5: Starter $6/月：通話 75 分込み、同時 6
+    usd10: Creator $22/月：通話 275 分込み、同時 10
+    usd100: Pro $99/月：1,238 分込み／Scale $299／Business $990
+  limits: 通話 $0.08/分（込み分を超えた分も同額）。LLM はモデルごとの料金、電話回線は実費で別。バースト時 $0.16/分。電話/SIP：Twilio と SIP トランク対応（公式 docs）。日本語：音声・文字起こしの対応言語一覧に日本語あり（エージェントでの品質は要確認）。ツール呼び出し：クライアントツールと Webhook ツールあり。遅延：公式の数値は要確認
+  lock_in: 中。エージェント設定と音声は ElevenLabs 側。LLM は選べる
+  liability_compliance: 通話録音・文字起こしの同意と保存期間は自社で決める。Enterprise に HIPAA の BAA
+  security: API キーはサーバー側。ツール呼び出しの権限を絞る。録音の保存先を決める
+  pairs_well_with: [mp.elevenlabs-scribe, av.tavus-cvi]
+  source:
+    url: https://elevenlabs.io/pricing/agents
+    checked: '2026-12-10'
+    verified: true
+- id: va.vapi
+  name: Vapi
+  what: 音声認識・LLM・音声合成を選んで組み合わせる、開発者向けの音声エージェント基盤
+  best_for: 電話の発着信と独自 API・DB 連携を細かく制御したい時
+  avoid_when: 1 分あたりの総額を事前に読みたい時（部品ごとに別請求）
+  pricing_bands:
+    free: 従量のみ：Vapi ホスティング $0.05/分、開始時 $5 クレジット、同時 4 通話
+    usd5: —
+    usd10: —
+    usd100: Core $29/月（同時 10）／Pro は $999/月 以上
+  limits: ホスティング $0.05/分 ＋ 音声認識・LLM・音声合成・電話を各社の料金で上乗せ。電話/SIP：Vapi の電話番号・Twilio・SIP 対応。日本語：要確認。ツール呼び出し：あり（要確認の詳細）。遅延：要確認
+  lock_in: 中。部品は差し替えられるが、通話フローは Vapi の設定
+  liability_compliance: —
+  security: API キーはサーバー側。ツールは自社エンドポイントで認可
+  pairs_well_with: [mp.deepgram]
+  source:
+    url: https://vapi.ai/pricing
+    checked: '2026-12-10'
+    verified: false
+- id: va.retell
+  name: Retell AI
+  what: 電話業務向けに作り込まれた音声エージェント基盤。通話ログ・文字起こし・シミュレーションテストつき
+  best_for: 電話受付・予約・人間への転送を早く立ち上げたい時
+  avoid_when: Web 上の映像体験が主役の時
+  pricing_bands:
+    free: 従量のみ：$0.07〜0.31/分、開始時クレジットあり、同時 20 通話まで無料
+    usd5: —
+    usd10: —
+    usd100: Enterprise：個別見積
+  limits: プラットフォーム料 $0.055/分 ＋ LLM・音声・電話（米国 Twilio $0.015/分）を加算。電話/SIP：電話番号・SIP・自前の回線に対応。日本語：対応言語一覧（プロバイダ別）に日本語 ja-JP あり。ツール呼び出し：あり。遅延：要確認
+  lock_in: 中
+  liability_compliance: Enterprise で MSA/DPA の個別条件
+  security: API キーはサーバー側。PII 除去は +$0.01/分 のオプション
+  pairs_well_with: [mp.deepgram]
+  source:
+    url: https://www.retellai.com/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: va.bland
+  name: Bland AI
+  what: 電話回線とフロー制御（Pathways）を持つ電話向け音声 AI 基盤
+  best_for: 発信・リマインド・定型の電話フローを大量に回す時
+  avoid_when: 小さく試したいのに月額の固定費を避けたい時（Build は $299/月）
+  pricing_bands:
+    free: Start：$0.14/分、プラットフォーム料 $0、同時 10 通話・1 日 100 通話
+    usd5: —
+    usd10: —
+    usd100: Build：$299/月 ＋ $0.12/分、同時 50
+  limits: 分単価に LLM・音声認識・音声合成を含む。転送中は $0.05/分（Start）。電話は自前の回線か Bland の Twilio を実費で別。電話/SIP：Twilio と任意の SIP トランク対応。日本語：要確認。ツール呼び出し：要確認
+  lock_in: 中
+  liability_compliance: —
+  security: —
+  pairs_well_with: []
+  source:
+    url: https://www.bland.ai/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: va.synthflow
+  name: Synthflow
+  what: 電話受付・予約フロー向けの音声 AI。現在はエンタープライズ向けの年間契約
+  best_for: コールセンター・複数店舗で年間契約を組む規模
+  avoid_when: 個人開発で小さく試したい時
+  pricing_bands:
+    free: 無料プラン・セルフサーブの試用なし
+    usd5: —
+    usd10: —
+    usd100: 個別見積（年間契約）
+  limits: 公開の分単価なし。電話/SIP：自社の電話基盤・SIP トランク・Twilio など CCaaS 連携。日本語：要確認
+  lock_in: 高（年間契約）
+  liability_compliance: —
+  security: —
+  pairs_well_with: []
+  source:
+    url: https://synthflow.ai/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: va.livekit-agents
+  name: LiveKit Agents
+  what: オープンソースのリアルタイム音声・映像エージェントの枠組み。LiveKit Cloud でホストもできる
+  best_for: 自社プロダクトに深く組み込む、アバター（描画専用サービス）を後から足す
+  avoid_when: 設定画面だけで済ませたい時
+  pricing_bands:
+    free: Build $0/月：エージェントのセッション 1,000 分込み、電話番号 1 つ無料
+    usd5: —
+    usd10: —
+    usd100: Ship $50/月 から／Scale $500/月 から
+  limits: Cloud のエージェントセッション $0.01/分 ＋ 電話 $0.01/分 ＋ LLM・音声認識・音声合成を別。電話/SIP：電話番号と SIP 対応。日本語：使う音声認識・音声合成による（要確認）。ツール呼び出し：あり。自前ホストなら Cloud 料金なし
+  lock_in: 低（オープンソース）
+  liability_compliance: Scale に HIPAA
+  security: —
+  pairs_well_with: [va.pipecat, av.simli, av.heygen-liveavatar, mp.daily]
+  source:
+    url: https://livekit.io/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: va.pipecat
+  name: Pipecat（オープンソース）
+  what: 音声・マルチモーダルのパイプラインを組むオープンソースの枠組み（BSD 2-Clause、Daily が開発）
+  best_for: 音声認識・LLM・音声合成・電話をつなぐ順番を自分で制御したい時
+  avoid_when: 運用するサーバーを持ちたくない時（Pipecat Cloud なら任せられる）
+  pricing_bands:
+    free: 本体は無料（BSD 2-Clause）
+    usd5: —
+    usd10: —
+    usd100: Pipecat Cloud：従量（要確認）
+  limits: 使う部品（音声認識・LLM・音声合成・電話）の料金が別にかかる。電話/SIP・日本語：つなぐ部品による（要確認）
+  lock_in: 低
+  liability_compliance: —
+  security: —
+  pairs_well_with: [mp.daily, va.livekit-agents, av.tavus-cvi]
+  source:
+    url: https://github.com/pipecat-ai/pipecat/blob/main/LICENSE
+    checked: '2026-12-10'
+    verified: true
+- id: va.openai-realtime
+  name: OpenAI Realtime API
+  what: 音声を直接やり取りする低遅延の音声対話モデル API
+  best_for: 音声から音声への自然な対話を、部品を分けずに 1 つのモデルで作りたい時
+  avoid_when: 電話番号の管理や通話フローの画面が欲しい時（自分で組む）
+  pricing_bands:
+    free: —
+    usd5: 従量：gpt-realtime-2.1 音声入力 $32・出力 $64（100 万トークンあたり）
+    usd10: 従量
+    usd100: 従量：mini は音声入力 $10・出力 $20（100 万トークンあたり）
+  limits: トークン課金なので 1 分あたりの額は会話の長さで変わる（分換算は要確認）。電話/SIP：SIP と WebRTC に対応。日本語：要確認。ツール呼び出し：あり（要確認）
+  lock_in: 中
+  liability_compliance: —
+  security: API キーはサーバー側。ブラウザには一時トークン
+  pairs_well_with: [va.livekit-agents, va.pipecat]
+  source:
+    url: https://platform.openai.com/docs/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: va.gemini-live
+  name: Gemini Live API
+  what: 低遅延の音声対話 API。割り込み（バージイン）、画像・画面の理解、文字起こしつき
+  best_for: 画面や資料を見せながらの壁打ち、自分用の思考整理。70 言語対応
+  avoid_when: 収録後の編集や電話番号の管理まで任せたい時（対象外）
+  pricing_bands:
+    free: 無料枠あり（無料枠ではデータを製品改善に使う）
+    usd5: 従量：Gemini 3.8 Live 音声入力 $0.005/分・音声出力 $0.018/分
+    usd10: 従量
+    usd100: 従量
+  limits: 電話/SIP：直接の電話接続はなし（要確認）。日本語：70 言語に含まれる（要確認）。ツール呼び出し：関数呼び出しと Google 検索あり。接続は WebSocket
+  lock_in: 中
+  liability_compliance: 無料枠はデータを製品改善に使う
+  security: API キーはサーバー側
+  pairs_well_with: [va.livekit-agents]
+  source:
+    url: https://ai.google.dev/gemini-api/docs/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: va.goodcall
+  name: Goodcall（参考：店舗向け完成品）
+  what: 店舗向けの AI 電話受付の完成品。分ではなく「対応した顧客の数」で課金
+  best_for: 自分で作らずに、店舗がそのまま導入する受付を比べる時
+  avoid_when: 店舗ごとの独自ルールを細かく作り込む時
+  pricing_bands:
+    free: —
+    usd5: —
+    usd10: —
+    usd100: Starter $79/月／Growth $129/月／Scale $299/月
+  limits: 分単位の課金なし。同じ人が何度かけても 1 顧客。電話：既存の番号に転送で接続
+  lock_in: 中
+  liability_compliance: —
+  security: —
+  pairs_well_with: []
+  source:
+    url: https://www.goodcall.com/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: va.fresha-ai-concierge
+  name: Fresha AI Concierge（参考：予約システム内蔵）
+  what: サロン・スパ向け予約システム Fresha に組み込まれた AI 受付。電話とメッセージに答え、予約・変更を Fresha のカレンダーに入れる
+  best_for: すでに Fresha を使っている店。自前 DB なしで予約台帳と直結
+  avoid_when: Fresha 以外の予約システムを使っている時
+  pricing_bands:
+    free: —
+    usd5: —
+    usd10: —
+    usd100: 1 店舗あたり $29.95/月 から（Fresha Business への追加オプション）
+  limits: 人への転送番号を設定できる。多言語対応（発信者の言語を判定）。日本語：要確認
+  lock_in: 高（予約システムごと）
+  liability_compliance: —
+  security: —
+  pairs_well_with: []
+  source:
+    url: https://www.fresha.com/for-business/features/ai-concierge
+    checked: '2026-12-10'
+    verified: true
+- id: va.boulevard-beau
+  name: Boulevard AI Receptionist「Beau」（参考：予約システム内蔵）
+  what: Boulevard に組み込まれた AI 受付。電話に出て、予約を手伝い、見込み客を記録する（24/7）
+  best_for: すでに Boulevard を使っている店
+  avoid_when: Boulevard 以外を使っている時
+  pricing_bands:
+    free: —
+    usd5: —
+    usd10: —
+    usd100: 要確認
+  limits: 料金・日本語対応は要確認
+  lock_in: 高（予約システムごと）
+  liability_compliance: —
+  security: —
+  pairs_well_with: []
+  source:
+    url: https://www.joinblvd.com/pricing
+    checked: '2026-12-10'
+    verified: false
+- id: va.zenoti-ai-receptionist
+  name: Zenoti AI Receptionist（参考：予約システム内蔵）
+  what: サロン・スパ向け Zenoti の AI 受付。取りこぼした電話と営業時間外の電話に出て、音声かテキストで予約・変更・確認をする
+  best_for: すでに Zenoti を使っている複数店舗
+  avoid_when: Zenoti 以外を使っている時
+  pricing_bands:
+    free: —
+    usd5: —
+    usd10: —
+    usd100: 個別見積（要確認）
+  limits: 料金・日本語対応は要確認
+  lock_in: 高（予約システムごと）
+  liability_compliance: —
+  security: —
+  pairs_well_with: []
+  source:
+    url: https://www.zenoti.com/ai-workforce/ai-receptionist
+    checked: '2026-12-10'
+    verified: false
