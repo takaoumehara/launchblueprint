@@ -1,0 +1,179 @@
+# Blueprint Tech Catalog — media_pipeline
+# 提供：CREATIVITY IS EVERYWHERE, LLC ／ 価格は確認日時点。verified:false は使う前に要確認
+# 収録・文字起こし・編集・配信（ポストプロダクション）の API と部品
+domain: media_pipeline
+updated: '2026-12-10'
+stale_after_days: 90
+freshness: freshness.yaml（フィールド別TTL。stale_after_days は料金の既定値）
+entries:
+- id: mp.deepgram
+  name: Deepgram
+  what: 高速な音声認識 API（Nova / Flux）。ストリーミングと事前録音、話者分離
+  best_for: リアルタイムの文字起こし、音声エージェントの音声認識部分
+  avoid_when: —
+  pricing_bands:
+    free: 開始時 $200 クレジット
+    usd5: 従量：Nova-3 単言語 事前録音 $0.0042/分・ストリーミング $0.0048/分（プロモ価格）
+    usd10: 従量
+    usd100: 従量／Growth（年 $4,000 以上の前払いで最大 20% 引き）
+  limits: 秒単位の課金、最低料金なし。フィラー語：filler_words パラメータあり（対応言語は要確認）。日本語：Nova は 60 以上の言語（日本語は要確認）
+  lock_in: 低
+  liability_compliance: —
+  security: API キーはサーバー側
+  pairs_well_with: [mp.shotstack, va.vapi]
+  source:
+    url: https://deepgram.com/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: mp.assemblyai
+  name: AssemblyAI
+  what: 音声認識 API。単語単位のタイムスタンプ、話者分離、フィラー語の扱い
+  best_for: 収録後の文字起こしから、カットする区間を決める
+  avoid_when: —
+  pricing_bands:
+    free: 開始時 $50 クレジット
+    usd5: 従量：Universal-2 $0.15/時
+    usd10: 従量
+    usd100: 従量：AssemblyAI-STT-3.7 $0.21/時
+  limits: 話者分離 +$0.02/時。フィラー語：disfluencies パラメータで残すか消すかを選ぶ（モデルで既定が違う）。Universal-2 は 99 言語（日本語は要確認）
+  lock_in: 低
+  liability_compliance: —
+  security: API キーはサーバー側
+  pairs_well_with: [mp.shotstack]
+  source:
+    url: https://www.assemblyai.com/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: mp.elevenlabs-scribe
+  name: ElevenLabs Scribe
+  what: ElevenLabs の音声認識 API（Scribe v3 / v3 Live）。話者分離つき（Scribe v3 は「テストした中で話者分離の誤りが最少」と公式に記載）
+  best_for: ElevenLabs Agents と揃える時
+  avoid_when: —
+  pricing_bands:
+    free: Free：一括 4.5 時間、リアルタイム 2.5 時間
+    usd5: 従量：一括 $0.20/時
+    usd10: 従量
+    usd100: 従量：リアルタイム $0.22/時
+  limits: 秒単位の課金、最低なし。90 以上の言語（日本語は要確認）
+  lock_in: 低
+  liability_compliance: —
+  security: —
+  pairs_well_with: [va.elevenlabs-agents]
+  source:
+    url: https://elevenlabs.io/pricing/api
+    checked: '2026-12-10'
+    verified: true
+- id: mp.shotstack
+  name: Shotstack
+  what: JSON でタイムライン（トラック・クリップ・開始・長さ）を書いてクラウドで書き出す動画編集 API
+  best_for: フィラー区間のカット、2 画面・資料ワイプの合成、ショート切り出しの自動化
+  avoid_when: 書き出しを自前サーバーで細かく制御したい時（FFmpeg / Remotion）
+  pricing_bands:
+    free: 開始時 10 クレジット
+    usd5: —
+    usd10: 従量：$10 で 50 分（20¢/分）
+    usd100: Starter $39/月（250 分）／Pro $99/月（750 分）／Scale $199/月（2,000 分）／Volume $499/月（10,000 分）
+  limits: 分単価は量で 20¢→5¢
+  lock_in: 中（タイムライン JSON の形式）
+  liability_compliance: —
+  security: —
+  pairs_well_with: [mp.deepgram, mp.assemblyai, mp.cloudinary]
+  source:
+    url: https://shotstack.io/pricing/
+    checked: '2026-12-10'
+    verified: true
+- id: mp.remotion
+  name: Remotion
+  what: React で動画を組み立てる枠組み。コードで編集・自動生成する
+  best_for: 画面の切り替えやテロップを React コンポーネントで作り込む時
+  avoid_when: 4 人以上の会社で自動生成サービスを作る時（ライセンス料がかかる）
+  pricing_bands:
+    free: 個人と 3 人までの会社は無料（商用可）
+    usd5: —
+    usd10: —
+    usd100: 自動化用途の Company License：$0.01/レンダー、最低 $100/月
+  limits: 4 人以上の会社は Company License が必要
+  lock_in: 低〜中
+  liability_compliance: ライセンス条件を確認
+  security: —
+  pairs_well_with: [mp.ffmpeg]
+  source:
+    url: https://www.remotion.dev/license
+    checked: '2026-12-10'
+    verified: true
+- id: mp.ffmpeg
+  name: FFmpeg
+  what: 動画・音声の変換、カット、合成をコマンドで行うオープンソースのツール
+  best_for: サーバー側でカット・結合・形式変換を安く回す時
+  avoid_when: —
+  pricing_bands:
+    free: 無料（LGPL 2.1、一部 GPL）
+    usd5: —
+    usd10: —
+    usd100: —
+  limits: 実行するサーバーの費用だけ。GPL の部品を入れると全体が GPL になる
+  lock_in: 低
+  liability_compliance: ライセンス（LGPL / GPL）の確認
+  security: 入力ファイルの検証
+  pairs_well_with: [mp.remotion]
+  source:
+    url: https://ffmpeg.org/legal.html
+    checked: '2026-12-10'
+    verified: true
+- id: mp.cloudinary
+  name: Cloudinary
+  what: メディアの保管・変換・配信。URL の指定で縦横比の変換やサムネイル抽出
+  best_for: 1 本の完成動画から 16:9 と 9:16 の派生を作って配信する
+  avoid_when: タイムライン編集が主役の時
+  pricing_bands:
+    free: Free：月 25 クレジット
+    usd5: —
+    usd10: —
+    usd100: Plus $99/月（225 クレジット）／Advanced $249/月（600 クレジット）
+  limits: クレジットは保存・変換・転送で共通に使う
+  lock_in: 中
+  liability_compliance: —
+  security: —
+  pairs_well_with: [mp.shotstack]
+  source:
+    url: https://cloudinary.com/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: mp.daily
+  name: Daily（WebRTC）
+  what: WebRTC の通話基盤。Tavus CVI の通信にも使われている。Pipecat の開発元
+  best_for: 自分と AI の音声・映像を別トラックで収録する Web スタジオ
+  avoid_when: —
+  pricing_bands:
+    free: 毎月 10,000 分無料
+    usd5: 従量：映像 $0.004/参加者分
+    usd10: 従量
+    usd100: 従量：音声のみ $0.00099/参加者分
+  limits: クラウド録画 映像 $0.01349/録画分、音声のみ $0.005/録画分。通話後の文字起こし $0.0043/録画分。SIP / PSTN の電話接続あり
+  lock_in: 中
+  liability_compliance: HIPAA 対応あり
+  security: —
+  pairs_well_with: [va.pipecat, av.tavus-cvi]
+  source:
+    url: https://www.daily.co/pricing/video-sdk/
+    checked: '2026-12-10'
+    verified: true
+- id: mp.riverside
+  name: Riverside（Business API）
+  what: 収録・編集サービス Riverside の API。録画素材と書き出した編集を取り出し、不要なものを消す
+  best_for: Riverside で録った素材を自前の編集パイプラインに流す時
+  avoid_when: 誰でも API を使いたい時（一部の Business アカウントのみ）
+  pricing_bands:
+    free: —
+    usd5: —
+    usd10: —
+    usd100: Business：個別見積
+  limits: Business API は一部の Business アカウントのみ。Webhooks あり
+  lock_in: 中
+  liability_compliance: —
+  security: API キー
+  pairs_well_with: []
+  source:
+    url: https://docs.riverside.fm/quickstart.md
+    checked: '2026-12-10'
+    verified: true

@@ -156,6 +156,17 @@ lessons:
   see_also: [fs.F, ho.bus-factor-two]
   verified: true
   source: 'launch-blueprint v0.2 field lessons, generalized 2026-11-03'
+- id: fs.L16
+  principle: 会話で画面を動かす体験は、「エージェントがツール呼び出しを出す → 通話と同じデータチャネルでブラウザが受け取る → ブラウザの状態を書き換えて再描画」の 3 段で設計する。エージェントの発話と画面の変化のタイミングを合わせ、今の画面の状態をエージェントに返す。
+  anti_pattern: 会話の文字起こしを後から解析して画面を変える、またはサーバー経由で画面を更新して、話し終わってから画面が遅れて変わる。画面の状態をエージェントに返さないので、AI が「今どの画面か」を知らずに案内する。
+  why: 話しながら画面が組み上がると、利用者は操作せずに進み具合を見られ、選ぶ・直す判断がその場でできる。遅れると会話と画面がずれ、かえって混乱する。
+  check: ツール呼び出しがブラウザに届く経路（データチャネル）と、画面の状態をエージェントに返す経路の両方が設計に書いてあるか？
+  trigger: 会話で UI を組み立てる・案内する機能を設計する時
+  stage: build
+  see_also: [catalog/voice_agents.yaml, catalog/avatar_video.yaml]
+  verified: false
+  source: 'owner research 2026-12-10, generalized'
+
 procedures:
 - id: fs.A
   name_ja: 決定の先読み

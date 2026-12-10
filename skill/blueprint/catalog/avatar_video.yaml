@@ -1,0 +1,103 @@
+# Blueprint Tech Catalog — avatar_video
+# 提供：CREATIVITY IS EVERYWHERE, LLC ／ 価格は確認日時点。verified:false は使う前に要確認
+# リアルタイムで会話する顔つきアバター。各エントリの limits に 双方向リアルタイム・日本語・セッション長・録画・クライアント側ツール呼び出し・分単価 を書く
+domain: avatar_video
+updated: '2026-12-10'
+stale_after_days: 90
+freshness: freshness.yaml（フィールド別TTL。stale_after_days は料金の既定値）
+entries:
+- id: av.tavus-cvi
+  name: Tavus CVI（Conversational Video Interface）
+  what: 顔・声・会話制御（視覚認識 Raven、順番制御 Sparrow）を一式で持つリアルタイム会話アバター。WebRTC（Daily 基盤）
+  best_for: 顔を見ながら話す体験そのものが価値の時。会話しながら画面を動かす体験（クライアント側ツール呼び出し）
+  avoid_when: 音声だけでよい電話受付（分単価が高い）。大人数に長時間使う時
+  pricing_bands:
+    free: Free：会話 20 分/月、同時 1
+    usd5: —
+    usd10: —
+    usd100: Starter $22/月（60 分、従量なし）／Builder $59/月（175 分、同時 3）／Growth $397/月（1,300 分、同時 10）／Business $975/月
+  limits: 超過分は Builder $0.35/分、Growth $0.31/分、Business $0.26/分。1 会話ごとに最低 30 秒課金、6 秒単位で切り上げ。双方向リアルタイム：あり。日本語：docs の対応言語一覧に ja あり（42 言語）。ただし言語を指定しない会話は英語で動くので languages を設定する。セッション長：Growth は 60 分（他プランは公式の比較表の列がずれていて要確認）。録画：Growth 以上で +$0.03/分。文字起こしは保存される。クライアント側ツール呼び出し：あり（app message、データチャネル、1 メッセージ 4KB まで）。API への配信も選べる。音声のみモードあり（料金は同じ）。テスト用に test_mode で費用なし
+  lock_in: 中〜高。顔・会話制御・描画が一式
+  liability_compliance: 自分の顔の複製（Custom Face）は本人同意の手続きあり。Enterprise にデータ保持なしの設定
+  security: API キーはサーバー側。会話 URL の共有範囲を決める
+  pairs_well_with: [mp.daily, va.pipecat, va.livekit-agents]
+  source:
+    url: https://www.tavus.io/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: av.heygen-liveavatar
+  name: HeyGen LiveAvatar（旧 Interactive / Streaming Avatar）
+  what: リアルタイム会話アバター。会話一式を持つ FULL モードと、描画だけの LITE モード（自前の音声エージェントをつなぐ）
+  best_for: すでに音声エージェントがある時は LITE、まとめて任せたい時は FULL
+  avoid_when: 月 $99 未満で始めたい時
+  pricing_bands:
+    free: Free：月 10 クレジット（FULL 5 分 / LITE 10 分）、透かしあり
+    usd5: —
+    usd10: —
+    usd100: Essential $99/月（1,100 クレジット）／Business $475/月（6,000 クレジット）
+  limits: FULL は 1 分 2 クレジット、LITE は 1 分 1 クレジット。超過は Essential $0.095/クレジット、Business $0.09/クレジット（FULL で約 $0.18〜0.19/分）。有料プランは同時セッション無制限。双方向リアルタイム：あり。日本語：要確認。セッション長：要確認（第三者情報では Essential 20 分、Business 60 分）。録画：要確認。クライアント側ツール呼び出し：FULL は記載なし、LITE は自前のエージェント側で行う
+  lock_in: 中
+  liability_compliance: —
+  security: —
+  pairs_well_with: [va.livekit-agents, va.pipecat, va.elevenlabs-agents]
+  source:
+    url: https://docs.liveavatar.com/docs/faq/credits
+    checked: '2026-12-10'
+    verified: true
+- id: av.d-id-agents
+  name: D-ID Agents
+  what: リアルタイムのストリーミングアバターを Web アプリに埋め込む Agents SDK
+  best_for: サイト上の案内役アバター
+  avoid_when: 料金を事前に比べたい時（公式の料金表を読み取れなかった）
+  pricing_bands:
+    free: 要確認
+    usd5: —
+    usd10: —
+    usd100: 要確認
+  limits: 双方向リアルタイム：あり（Agents SDK）。料金・日本語・セッション長・録画：要確認
+  lock_in: 中
+  liability_compliance: —
+  security: —
+  pairs_well_with: []
+  source:
+    url: https://docs.d-id.com/reference/agents-sdk-overview
+    checked: '2026-12-10'
+    verified: false
+- id: av.simli
+  name: Simli
+  what: リアルタイムの口の動きを音声に合わせるアバター描画の専用サービス。音声認識・LLM・音声は自分で用意する
+  best_for: 自前の音声エージェントに、安い顔を足したい時
+  avoid_when: 会話の頭脳までまとめて任せたい時
+  pricing_bands:
+    free: Free $0：月 50 分、同時 1
+    usd5: —
+    usd10: Hobby $10/月：月 1,000 分、同時 2
+    usd100: Pro $49/月：月 5,500 分／Scale $249/月：月 27,500 分
+  limits: 約 $0.009〜0.01/分（描画のみ。音声側の料金は別）。双方向リアルタイム：描画として。日本語：自前の音声側による。セッション長・録画：要確認
+  lock_in: 低〜中
+  liability_compliance: Enterprise にデータ保持なし
+  security: —
+  pairs_well_with: [va.livekit-agents, va.pipecat]
+  source:
+    url: https://www.simli.com/pricing
+    checked: '2026-12-10'
+    verified: true
+- id: av.synthesia-interactive
+  name: Synthesia Interactive Avatars
+  what: リアルタイムで会話するアバター。Managed（サイトに貼るウィジェット）と API（LiveKit / Pipecat プラグイン、自前の LLM）
+  best_for: 研修・案内・サイト上の対話。Synthesia の動画制作と揃えたい時
+  avoid_when: 料金を事前に比べたい時
+  pricing_bands:
+    free: 要確認
+    usd5: —
+    usd10: —
+    usd100: 要確認
+  limits: 双方向リアルタイム：あり（公式 docs）。ツール：セッション中にツールを呼ぶ quickstart あり。日本語・セッション長・録画・料金：要確認。Express-Live（2026-12-10 の研究プレビュー）は製品に未搭載で、最初のリリースは 2027 年第 1 四半期予定
+  lock_in: 中
+  liability_compliance: —
+  security: —
+  pairs_well_with: [va.livekit-agents, va.pipecat]
+  source:
+    url: https://developers.synthesia.io/docs/interactive-avatars
+    checked: '2026-12-10'
+    verified: false
